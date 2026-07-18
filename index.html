@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0b" />
+  <title>FAKER — UNKILLABLE DEMON KING</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root { --red:#ed1c24; --paper:#f3f1ec; --ink:#0a0a0b; --muted:#8e8e91; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin:0; background:var(--ink); color:var(--paper); font-family:"Noto Sans KR", sans-serif; overflow-x:hidden; }
+    a { color:inherit; text-decoration:none; }
+    .eyebrow, .mono { font-family:"DM Mono", monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
+    .nav { height:76px; display:flex; align-items:center; justify-content:space-between; padding:0 4.5vw; border-bottom:1px solid rgba(243,241,236,.16); position:absolute; width:100%; z-index:5; }
+    .mark { font:20px "Archivo Black",sans-serif; letter-spacing:-.08em; display:flex; align-items:center; gap:11px; }
+    .mark i { display:block; width:13px; height:13px; background:var(--red); transform:rotate(45deg); }
+    .nav-links { display:flex; gap:30px; color:#c4c3c0; }
+    .nav-links a:first-child { color:var(--paper); }
+    .lang { border:1px solid #555; border-radius:99px; padding:7px 13px; color:#e2e0dc; }
+    .hero { min-height:870px; position:relative; display:grid; grid-template-columns: 1.15fr .85fr; align-items:end; padding:160px 4.5vw 70px; isolation:isolate; overflow:hidden; }
+    .hero::before { content:""; position:absolute; inset:0; z-index:-2; background:radial-gradient(circle at 76% 39%, #402025 0, #171012 24%, transparent 47%), linear-gradient(115deg,#080808 15%,#131316 75%); }
+    .hero::after { content:""; position:absolute; z-index:-1; width:72vw; height:72vw; right:-23vw; top:-19vw; border:1px solid rgba(237,28,36,.45); border-radius:50%; box-shadow:0 0 0 7vw rgba(237,28,36,.045), 0 0 0 14vw rgba(237,28,36,.025); }
+    .hero-copy { position:relative; z-index:2; }
+    .hero .eyebrow { color:#c8c4c0; display:flex; gap:10px; align-items:center; margin-bottom:25px; }
+    .eyebrow b { width:29px; height:1px; background:var(--red); display:inline-block; }
+    h1 { font:clamp(74px, 11.7vw, 178px) "Archivo Black",sans-serif; line-height:.77; letter-spacing:-.095em; margin:0 0 35px -9px; position:relative; }
+    h1 span { display:block; color:var(--red); }
+    .hero-desc { width:320px; line-height:1.75; color:#bfbdba; font-size:14px; margin:0 0 42px; }
+    .cta { display:inline-flex; align-items:center; gap:30px; background:var(--red); color:white; font-weight:900; padding:16px 19px 16px 23px; transition:transform .25s, background .25s; }
+    .cta:hover { transform:translate(4px,-4px); background:#ff3037; }
+    .cta strong { font-family:"DM Mono"; font-size:17px; font-weight:400; }
+    .hero-art { position:absolute; right:4vw; bottom:0; width:min(42vw,600px); height:83%; display:flex; align-items:flex-end; justify-content:center; }
+    .silhouette { height:84%; width:61%; background:linear-gradient(92deg,#111 0%,#343238 42%,#0b0b0d 85%); clip-path:polygon(40% 0,62% 0,70% 13%,73% 20%,68% 25%,82% 44%,78% 100%,18% 100%,20% 47%,34% 27%,28% 18%,29% 8%); filter:drop-shadow(24px 0 30px #000); position:relative; }
+    .silhouette:after { content:""; position:absolute; background:var(--red); width:30%; height:5px; top:24%; left:36%; transform:rotate(-7deg); box-shadow:0 0 15px var(--red); }
+    .hero-number { position:absolute; font:260px/.7 "Archivo Black"; color:transparent; -webkit-text-stroke:1px rgba(243,241,236,.13); right:0; bottom:55px; letter-spacing:-.12em; }
+    .scroll { position:absolute; bottom:30px; left:4.5vw; color:#9c9997; writing-mode:vertical-rl; display:flex; gap:12px; align-items:center; }
+    .scroll:after { content:""; height:53px; width:1px; background:var(--red); }
+    .ticker { background:var(--red); height:45px; overflow:hidden; display:flex; align-items:center; white-space:nowrap; font:13px "Archivo Black"; letter-spacing:.04em; }
+    .ticker-track { animation:tick 22s linear infinite; } .ticker span { margin-right:38px; } .ticker em { font-style:normal; color:#181112; margin-right:38px; }
+    @keyframes tick { to { transform:translateX(-50%); } }
+    .stats { padding:120px 4.5vw; display:grid; grid-template-columns:.95fr 2fr; gap:8vw; }
+    h2 { font:clamp(42px,5vw,73px) "Archivo Black"; line-height:.95; letter-spacing:-.07em; margin:14px 0 0 -4px; }
+    .stats-intro { color:#aaa8a6; line-height:1.8; font-size:14px; margin-top:32px; max-width:300px; }
+    .stats-grid { display:grid; grid-template-columns:repeat(2,1fr); border-top:1px solid #424143; }
+    .stat { padding:28px 0 33px; border-bottom:1px solid #424143; } .stat:nth-child(odd) { border-right:1px solid #424143; padding-right:30px; } .stat:nth-child(even) { padding-left:30px; }
+    .stat-num { font:clamp(43px,5.6vw,79px) "Archivo Black"; letter-spacing:-.09em; line-height:1; } .stat-num b { color:var(--red); font-weight:inherit; } .stat-label { color:#8d8b89; margin-top:12px; }
+    .featured { background:var(--paper); color:var(--ink); padding:95px 4.5vw 75px; }
+    .featured-head { display:flex; justify-content:space-between; align-items:end; border-bottom:2px solid var(--ink); padding-bottom:23px; }
+    .featured h2 { margin:0; } .view-all { font:700 12px "DM Mono"; border-bottom:1px solid; padding-bottom:4px; }
+    .cards { display:grid; grid-template-columns:1.2fr .8fr .8fr; min-height:335px; }
+    .card { padding:26px; border-right:1px solid #b9b7b2; position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; transition:.3s; }
+    .card:last-child { border:0; } .card:hover { background:var(--red); color:white; }
+    .card:hover .card-index { color:white; } .card:hover .card-title { transform:translateY(-8px); }
+    .card-index { color:var(--red); } .card-title { font:clamp(24px,3.1vw,44px) "Archivo Black"; line-height:.95; letter-spacing:-.07em; transition:.3s; max-width:320px; } .card-bottom { font-size:12px; font-weight:700; }
+    .footer { padding:35px 4.5vw; display:flex; justify-content:space-between; align-items:center; color:#807e7b; } .footer .mark { color:var(--paper); }
+    @media(max-width:700px) { .nav { padding:0 20px; height:62px; } .nav-links { display:none; } .hero { min-height:730px; padding:140px 20px 60px; display:block; } .hero-art { opacity:.48; width:90vw; right:-12vw; height:67%; } h1 { font-size:25vw; margin-top:95px; } .hero-desc { width:260px; } .scroll { left:20px; } .stats { padding:75px 20px; display:block; } .stats-intro { margin-bottom:45px; } .stat:nth-child(odd) { padding-right:15px; } .stat:nth-child(even) { padding-left:15px; } .featured { padding:65px 20px 40px; } .cards { grid-template-columns:1fr; } .card { min-height:200px; border-right:0; border-bottom:1px solid #b9b7b2; } .footer { padding:27px 20px; font-size:10px; } .footer .mono { display:none; } }
+  </style>
+</head>
+<body>
+  <nav class="nav"><a class="mark" href="#top"><i></i>FAKER</a><div class="nav-links mono"><a href="#top">HOME</a><a href="#legacy">LEGACY</a><a href="#stories">STORIES</a></div><span class="lang mono">KO / EN</span></nav>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow"><b></b> THE UNKILLABLE DEMON KING</p><h1>FAKER<span>이상혁</span></h1><p class="hero-desc">승리를 향한 열정으로 써 내려가는 전설. 리그 오브 레전드의 역사를 바꾼 미드 라이너, 페이커입니다.</p><a class="cta" href="#legacy">LEGACY EXPLORE <strong>→</strong></a></div>
+      <div class="hero-art" aria-label="Faker abstract portrait"><div class="hero-number">07</div><div class="silhouette"></div></div>
+      <span class="scroll mono">SCROLL TO DISCOVER</span>
+    </section>
+    <div class="ticker"><div class="ticker-track"><span>FAKER</span><em>✦</em><span>IMMORTAL LEGEND</span><em>✦</em><span>T1 MID LANER</span><em>✦</em><span>UNBREAKABLE WILL</span><em>✦</em><span>FAKER</span><em>✦</em><span>IMMORTAL LEGEND</span><em>✦</em><span>T1 MID LANER</span><em>✦</em><span>UNBREAKABLE WILL</span><em>✦</em></div></div>
+    <section class="stats" id="legacy"><div><p class="eyebrow"><b></b> CAREER AT A GLANCE</p><h2>기록은<br>계속된다.</h2><p class="stats-intro">숫자 너머에는 한 번 더 성장하기 위해 반복한 시간과, 팀을 향한 변함없는 마음이 있습니다.</p></div><div class="stats-grid"><div class="stat"><div class="stat-num">5<b>×</b></div><div class="stat-label mono">WORLD CHAMPIONSHIP</div></div><div class="stat"><div class="stat-num">10<b>×</b></div><div class="stat-label mono">LCK CHAMPION</div></div><div class="stat"><div class="stat-num">12<b>+</b></div><div class="stat-label mono">YEARS AT THE TOP</div></div><div class="stat"><div class="stat-num">1</div><div class="stat-label mono">ONE & ONLY FAKER</div></div></div></section>
+    <section class="featured" id="stories"><div class="featured-head"><div><p class="eyebrow">LATEST / 2025</p><h2>THE STORY<br>CONTINUES</h2></div><a class="view-all" href="#top">VIEW ALL STORIES ↗</a></div><div class="cards"><a class="card" href="#top"><span class="card-index mono">01 / INTERVIEW</span><strong class="card-title">더 나아갈 수 있다는 믿음</strong><span class="card-bottom mono">READ STORY&nbsp; →</span></a><a class="card" href="#top"><span class="card-index mono">02 / BEHIND</span><strong class="card-title">승리를 만드는 루틴</strong><span class="card-bottom mono">READ STORY&nbsp; →</span></a><a class="card" href="#top"><span class="card-index mono">03 / ARCHIVE</span><strong class="card-title">위대한 여정의 순간들</strong><span class="card-bottom mono">EXPLORE&nbsp; →</span></a></div></section>
+  </main>
+  <footer class="footer"><a class="mark" href="#top"><i></i>FAKER</a><span class="mono">© 2025 FAKER. ALL RIGHTS RESERVED.</span><span class="mono">SEOUL, KOREA</span></footer>
+</body>
+</html>
