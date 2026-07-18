@@ -1,77 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0a0a0b" />
-  <title>FAKER — UNKILLABLE DEMON KING</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>자리콕 | 랜덤 자리 배치</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet" />
   <style>
-    :root { --red:#ed1c24; --paper:#f3f1ec; --ink:#0a0a0b; --muted:#8e8e91; }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin:0; background:var(--ink); color:var(--paper); font-family:"Noto Sans KR", sans-serif; overflow-x:hidden; }
-    a { color:inherit; text-decoration:none; }
-    .eyebrow, .mono { font-family:"DM Mono", monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
-    .nav { height:76px; display:flex; align-items:center; justify-content:space-between; padding:0 4.5vw; border-bottom:1px solid rgba(243,241,236,.16); position:absolute; width:100%; z-index:5; }
-    .mark { font:20px "Archivo Black",sans-serif; letter-spacing:-.08em; display:flex; align-items:center; gap:11px; }
-    .mark i { display:block; width:13px; height:13px; background:var(--red); transform:rotate(45deg); }
-    .nav-links { display:flex; gap:30px; color:#c4c3c0; }
-    .nav-links a:first-child { color:var(--paper); }
-    .lang { border:1px solid #555; border-radius:99px; padding:7px 13px; color:#e2e0dc; }
-    .hero { min-height:870px; position:relative; display:grid; grid-template-columns: 1.15fr .85fr; align-items:end; padding:160px 4.5vw 70px; isolation:isolate; overflow:hidden; }
-    .hero::before { content:""; position:absolute; inset:0; z-index:-2; background:radial-gradient(circle at 76% 39%, #402025 0, #171012 24%, transparent 47%), linear-gradient(115deg,#080808 15%,#131316 75%); }
-    .hero::after { content:""; position:absolute; z-index:-1; width:72vw; height:72vw; right:-23vw; top:-19vw; border:1px solid rgba(237,28,36,.45); border-radius:50%; box-shadow:0 0 0 7vw rgba(237,28,36,.045), 0 0 0 14vw rgba(237,28,36,.025); }
-    .hero-copy { position:relative; z-index:2; }
-    .hero .eyebrow { color:#c8c4c0; display:flex; gap:10px; align-items:center; margin-bottom:25px; }
-    .eyebrow b { width:29px; height:1px; background:var(--red); display:inline-block; }
-    h1 { font:clamp(74px, 11.7vw, 178px) "Archivo Black",sans-serif; line-height:.77; letter-spacing:-.095em; margin:0 0 35px -9px; position:relative; }
-    h1 span { display:block; color:var(--red); }
-    .hero-desc { width:320px; line-height:1.75; color:#bfbdba; font-size:14px; margin:0 0 42px; }
-    .cta { display:inline-flex; align-items:center; gap:30px; background:var(--red); color:white; font-weight:900; padding:16px 19px 16px 23px; transition:transform .25s, background .25s; }
-    .cta:hover { transform:translate(4px,-4px); background:#ff3037; }
-    .cta strong { font-family:"DM Mono"; font-size:17px; font-weight:400; }
-    .hero-art { position:absolute; right:4vw; bottom:0; width:min(42vw,600px); height:83%; display:flex; align-items:flex-end; justify-content:center; }
-    .silhouette { height:84%; width:61%; background:linear-gradient(92deg,#111 0%,#343238 42%,#0b0b0d 85%); clip-path:polygon(40% 0,62% 0,70% 13%,73% 20%,68% 25%,82% 44%,78% 100%,18% 100%,20% 47%,34% 27%,28% 18%,29% 8%); filter:drop-shadow(24px 0 30px #000); position:relative; }
-    .silhouette:after { content:""; position:absolute; background:var(--red); width:30%; height:5px; top:24%; left:36%; transform:rotate(-7deg); box-shadow:0 0 15px var(--red); }
-    .hero-number { position:absolute; font:260px/.7 "Archivo Black"; color:transparent; -webkit-text-stroke:1px rgba(243,241,236,.13); right:0; bottom:55px; letter-spacing:-.12em; }
-    .scroll { position:absolute; bottom:30px; left:4.5vw; color:#9c9997; writing-mode:vertical-rl; display:flex; gap:12px; align-items:center; }
-    .scroll:after { content:""; height:53px; width:1px; background:var(--red); }
-    .ticker { background:var(--red); height:45px; overflow:hidden; display:flex; align-items:center; white-space:nowrap; font:13px "Archivo Black"; letter-spacing:.04em; }
-    .ticker-track { animation:tick 22s linear infinite; } .ticker span { margin-right:38px; } .ticker em { font-style:normal; color:#181112; margin-right:38px; }
-    @keyframes tick { to { transform:translateX(-50%); } }
-    .stats { padding:120px 4.5vw; display:grid; grid-template-columns:.95fr 2fr; gap:8vw; }
-    h2 { font:clamp(42px,5vw,73px) "Archivo Black"; line-height:.95; letter-spacing:-.07em; margin:14px 0 0 -4px; }
-    .stats-intro { color:#aaa8a6; line-height:1.8; font-size:14px; margin-top:32px; max-width:300px; }
-    .stats-grid { display:grid; grid-template-columns:repeat(2,1fr); border-top:1px solid #424143; }
-    .stat { padding:28px 0 33px; border-bottom:1px solid #424143; } .stat:nth-child(odd) { border-right:1px solid #424143; padding-right:30px; } .stat:nth-child(even) { padding-left:30px; }
-    .stat-num { font:clamp(43px,5.6vw,79px) "Archivo Black"; letter-spacing:-.09em; line-height:1; } .stat-num b { color:var(--red); font-weight:inherit; } .stat-label { color:#8d8b89; margin-top:12px; }
-    .featured { background:var(--paper); color:var(--ink); padding:95px 4.5vw 75px; }
-    .featured-head { display:flex; justify-content:space-between; align-items:end; border-bottom:2px solid var(--ink); padding-bottom:23px; }
-    .featured h2 { margin:0; } .view-all { font:700 12px "DM Mono"; border-bottom:1px solid; padding-bottom:4px; }
-    .cards { display:grid; grid-template-columns:1.2fr .8fr .8fr; min-height:335px; }
-    .card { padding:26px; border-right:1px solid #b9b7b2; position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; transition:.3s; }
-    .card:last-child { border:0; } .card:hover { background:var(--red); color:white; }
-    .card:hover .card-index { color:white; } .card:hover .card-title { transform:translateY(-8px); }
-    .card-index { color:var(--red); } .card-title { font:clamp(24px,3.1vw,44px) "Archivo Black"; line-height:.95; letter-spacing:-.07em; transition:.3s; max-width:320px; } .card-bottom { font-size:12px; font-weight:700; }
-    .footer { padding:35px 4.5vw; display:flex; justify-content:space-between; align-items:center; color:#807e7b; } .footer .mark { color:var(--paper); }
-    @media(max-width:700px) { .nav { padding:0 20px; height:62px; } .nav-links { display:none; } .hero { min-height:730px; padding:140px 20px 60px; display:block; } .hero-art { opacity:.48; width:90vw; right:-12vw; height:67%; } h1 { font-size:25vw; margin-top:95px; } .hero-desc { width:260px; } .scroll { left:20px; } .stats { padding:75px 20px; display:block; } .stats-intro { margin-bottom:45px; } .stat:nth-child(odd) { padding-right:15px; } .stat:nth-child(even) { padding-left:15px; } .featured { padding:65px 20px 40px; } .cards { grid-template-columns:1fr; } .card { min-height:200px; border-right:0; border-bottom:1px solid #b9b7b2; } .footer { padding:27px 20px; font-size:10px; } .footer .mono { display:none; } }
+    :root { --navy:#17233d; --blue:#3973ff; --sky:#eaf1ff; --yellow:#ffd85c; --paper:#fffdf9; --line:#dbe3f2; --ink:#26334c; --page:#f5f8ff; --panel:#fff; --room:#f2f6ff; --muted:#67738b; --shadow:#253d6b1c; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--ink); font-family:"Gowun Dodum", sans-serif; background:var(--page); background-image:radial-gradient(#c9d8fb 1px,transparent 1px); background-size:22px 22px; transition:background .25s,color .25s; }
+    body.dark { --navy:#eff4ff; --blue:#6d95ff; --sky:#1c2944; --paper:#182237; --line:#31415f; --ink:#e8eefb; --page:#0d1424; --panel:#141e31; --room:#111a2b; --muted:#aebbd3; --shadow:#00000055; background-image:radial-gradient(#293b5c 1px,transparent 1px); }
+    header { max-width:1160px; margin:auto; padding:25px 28px 12px; display:flex; justify-content:space-between; align-items:center; }
+    .brand { display:flex; gap:10px; align-items:center; color:var(--navy); font:28px "Jua",sans-serif; } .brand-mark { background:var(--blue); color:white; width:36px; height:36px; display:grid; place-items:center; border-radius:11px 11px 11px 2px; font-size:21px; }
+    .tag { color:var(--muted); font-size:13px; }.header-actions { display:flex; align-items:center; gap:14px; }.theme-toggle { padding:8px 11px; border-radius:10px; background:var(--panel); color:var(--ink); border:1px solid var(--line); font:13px "Gowun Dodum",sans-serif; }
+    main { max-width:1160px; margin:auto; padding:10px 28px 50px; }
+    .intro { display:flex; justify-content:space-between; align-items:end; margin:22px 0 26px; } h1 { font:42px "Jua",sans-serif; color:var(--navy); margin:0 0 7px; letter-spacing:-1px; } .intro p { margin:0; color:var(--muted); }
+    .app { display:grid; grid-template-columns:340px 1fr; border-radius:24px; overflow:hidden; box-shadow:0 20px 60px var(--shadow); background:var(--paper); min-height:650px; }
+    .panel { padding:29px; background:var(--panel); border-right:1px solid var(--line); } .section-title { font:18px "Jua",sans-serif; margin:0 0 12px; color:var(--navy); } label { display:block; font-size:13px; margin:18px 0 7px; color:var(--muted); font-weight:bold; }
+    textarea, input { width:100%; border:1px solid var(--line); border-radius:11px; padding:12px; font:14px "Gowun Dodum",sans-serif; color:var(--ink); outline:0; background:var(--room); } textarea:focus,input:focus { border-color:var(--blue); box-shadow:0 0 0 3px #3973ff18; } textarea { height:194px; line-height:1.65; resize:vertical; }
+    .settings { display:grid; grid-template-columns:1fr 1fr; gap:10px; } .setting label { margin-top:0; } .hint { display:flex; align-items:center; justify-content:space-between; color:var(--muted); font-size:12px; margin-top:7px; }
+    button { border:0; cursor:pointer; font:16px "Jua",sans-serif; transition:.18s transform,.18s box-shadow; } button:hover { transform:translateY(-2px); } .primary { width:100%; color:white; background:var(--blue); border-radius:12px; padding:15px; margin-top:24px; box-shadow:0 7px 0 #2159df; } .primary:active { transform:translateY(4px); box-shadow:0 3px 0 #2159df; }
+    .room { padding:32px 38px; display:flex; flex-direction:column; background:linear-gradient(135deg,var(--panel),var(--room)); } .room-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; } .room h2 { margin:0; font:23px "Jua",sans-serif; } .actions { display:flex; gap:8px; } .soft { background:var(--panel); color:var(--blue); border:1px solid var(--line); border-radius:9px; padding:9px 12px; font-size:13px; }
+    .board { background:var(--navy); color:#dfeaff; border-radius:8px; width:min(360px,75%); text-align:center; padding:11px; margin:0 auto 35px; font:14px "Jua",sans-serif; box-shadow:inset 0 0 0 2px #334969; }
+    .seats { display:grid; gap:16px 18px; place-content:start center; flex:1; padding:0 5px; } .seat { width:116px; min-height:77px; position:relative; background:var(--panel); border:1px solid var(--line); border-radius:13px 13px 9px 9px; display:grid; place-items:center; padding:10px 7px 8px; text-align:center; box-shadow:0 4px 0 #cdd9ef; font-size:15px; font-weight:bold; line-height:1.35; animation:pop .35s both; } body.dark .seat { box-shadow:0 4px 0 #0a1120; } .seat::before { content:""; width:63%; height:7px; background:#dce8ff; border-radius:5px; position:absolute; bottom:-11px; } body.dark .seat::before { background:#324a74; } .seat.empty { color:#b9c3d4; font-size:12px; font-weight:normal; background:var(--room); box-shadow:0 4px 0 #e4eaf5; } .seat .num { position:absolute; top:7px; left:9px; color:#a1b1cd; font:10px sans-serif; } .seat:nth-child(4n+1) { border-top:4px solid #f5a3a7; } .seat:nth-child(4n+2) { border-top:4px solid #86c8b7; } .seat:nth-child(4n+3) { border-top:4px solid #f4c768; } .seat:nth-child(4n) { border-top:4px solid #99baf8; }
+    .empty-state { text-align:center; margin:auto; color:#91a0b8; } .empty-state div { font-size:55px; margin-bottom:8px; } .empty-state strong { display:block; color:var(--muted); font-size:16px; } @keyframes pop { from { opacity:0; transform:scale(.75) rotate(-3deg); } to { opacity:1; transform:scale(1) rotate(0); } }
+    .notice { margin-top:22px; padding:12px 15px; border-radius:10px; background:#fff6cf; color:#806522; font-size:12px; display:none; }
+    footer { max-width:1160px; margin:0 auto; padding:0 28px 25px; color:#8996ad; font-size:12px; }
+    @media(max-width:760px) { header,main { padding-left:16px; padding-right:16px; } .tag { display:none; } .intro { display:block; } h1 { font-size:34px; } .app { grid-template-columns:1fr; } .panel { border-right:0; border-bottom:1px solid var(--line); } .room { padding:25px 16px; min-height:500px; } .room-top { align-items:flex-start; gap:10px; } .actions { flex-wrap:wrap; justify-content:flex-end; } .seat { width:88px; min-height:67px; font-size:13px; } .seats { gap:15px 12px; } }
   </style>
 </head>
 <body>
-  <nav class="nav"><a class="mark" href="#top"><i></i>FAKER</a><div class="nav-links mono"><a href="#top">HOME</a><a href="#legacy">LEGACY</a><a href="#stories">STORIES</a></div><span class="lang mono">KO / EN</span></nav>
-  <main id="top">
-    <section class="hero">
-      <div class="hero-copy"><p class="eyebrow"><b></b> THE UNKILLABLE DEMON KING</p><h1>FAKER<span>이상혁</span></h1><p class="hero-desc">승리를 향한 열정으로 써 내려가는 전설. 리그 오브 레전드의 역사를 바꾼 미드 라이너, 페이커입니다.</p><a class="cta" href="#legacy">LEGACY EXPLORE <strong>→</strong></a></div>
-      <div class="hero-art" aria-label="Faker abstract portrait"><div class="hero-number">07</div><div class="silhouette"></div></div>
-      <span class="scroll mono">SCROLL TO DISCOVER</span>
+  <header><div class="brand"><span class="brand-mark">⌑</span>자리콕</div><div class="header-actions"><span class="tag">우리 반, 오늘의 랜덤 자리 배치</span><button class="theme-toggle" id="themeToggle" type="button" aria-label="다크 모드로 전환">🌙 다크 모드</button></div></header>
+  <main>
+    <section class="intro"><div><h1>누가 어디에 앉을까?</h1><p>학생 수를 입력하면 번호가 랜덤으로 배치된 교실을 바로 만들 수 있어요.</p></div></section>
+    <section class="app">
+      <aside class="panel">
+        <h2 class="section-title">1. 학생 수</h2>
+        <label for="studentCount">몇 명인가요?</label>
+        <input id="studentCount" type="number" min="1" max="80" value="30" placeholder="예: 30" />
+        <div class="hint"><span>1번부터 입력한 수까지 배정됩니다.</span><b id="count">30명</b></div>
+        <label>2. 교실 크기</label>
+        <div class="settings"><div class="setting"><label for="rows">행</label><input id="rows" type="number" min="1" max="10" value="4" /></div><div class="setting"><label for="cols">열</label><input id="cols" type="number" min="1" max="8" value="5" /></div></div>
+        <button class="primary" id="shuffle">자리 랜덤 배치하기 ✨</button>
+        <div class="notice" id="notice"></div>
+      </aside>
+      <section class="room">
+        <div class="room-top"><h2>우리 반 교실</h2><div class="actions"><button class="soft" id="reshuffle">↻ 다시 섞기</button><button class="soft" id="copy">결과 복사</button></div></div>
+        <div class="board">칠판 · 앞쪽</div>
+        <div class="seats" id="seats"><div class="empty-state"><div>🪑</div><strong>학생 수를 입력하고 자리를 배치해 보세요!</strong></div></div>
+      </section>
     </section>
-    <div class="ticker"><div class="ticker-track"><span>FAKER</span><em>✦</em><span>IMMORTAL LEGEND</span><em>✦</em><span>T1 MID LANER</span><em>✦</em><span>UNBREAKABLE WILL</span><em>✦</em><span>FAKER</span><em>✦</em><span>IMMORTAL LEGEND</span><em>✦</em><span>T1 MID LANER</span><em>✦</em><span>UNBREAKABLE WILL</span><em>✦</em></div></div>
-    <section class="stats" id="legacy"><div><p class="eyebrow"><b></b> CAREER AT A GLANCE</p><h2>기록은<br>계속된다.</h2><p class="stats-intro">숫자 너머에는 한 번 더 성장하기 위해 반복한 시간과, 팀을 향한 변함없는 마음이 있습니다.</p></div><div class="stats-grid"><div class="stat"><div class="stat-num">5<b>×</b></div><div class="stat-label mono">WORLD CHAMPIONSHIP</div></div><div class="stat"><div class="stat-num">10<b>×</b></div><div class="stat-label mono">LCK CHAMPION</div></div><div class="stat"><div class="stat-num">12<b>+</b></div><div class="stat-label mono">YEARS AT THE TOP</div></div><div class="stat"><div class="stat-num">1</div><div class="stat-label mono">ONE & ONLY FAKER</div></div></div></section>
-    <section class="featured" id="stories"><div class="featured-head"><div><p class="eyebrow">LATEST / 2025</p><h2>THE STORY<br>CONTINUES</h2></div><a class="view-all" href="#top">VIEW ALL STORIES ↗</a></div><div class="cards"><a class="card" href="#top"><span class="card-index mono">01 / INTERVIEW</span><strong class="card-title">더 나아갈 수 있다는 믿음</strong><span class="card-bottom mono">READ STORY&nbsp; →</span></a><a class="card" href="#top"><span class="card-index mono">02 / BEHIND</span><strong class="card-title">승리를 만드는 루틴</strong><span class="card-bottom mono">READ STORY&nbsp; →</span></a><a class="card" href="#top"><span class="card-index mono">03 / ARCHIVE</span><strong class="card-title">위대한 여정의 순간들</strong><span class="card-bottom mono">EXPLORE&nbsp; →</span></a></div></section>
   </main>
-  <footer class="footer"><a class="mark" href="#top"><i></i>FAKER</a><span class="mono">© 2025 FAKER. ALL RIGHTS RESERVED.</span><span class="mono">SEOUL, KOREA</span></footer>
+  <footer>자리콕 · 랜덤 배치는 브라우저에서만 처리되며, 결과는 저장되지 않습니다.</footer>
+  <script>
+    const studentCount = document.querySelector('#studentCount'), rows = document.querySelector('#rows'), cols = document.querySelector('#cols'), themeToggle = document.querySelector('#themeToggle');
+    const seats = document.querySelector('#seats'), count = document.querySelector('#count'), notice = document.querySelector('#notice');
+    let arranged = [];
+    const totalStudents = () => Math.max(0, Math.min(80, Math.floor(+studentCount.value || 0)));
+    function setTheme(theme) { document.body.classList.toggle('dark', theme === 'dark'); themeToggle.textContent = theme === 'dark' ? '☀️ 화이트 모드' : '🌙 다크 모드'; themeToggle.setAttribute('aria-label', theme === 'dark' ? '화이트 모드로 전환' : '다크 모드로 전환'); localStorage.setItem('seat-theme', theme); }
+    setTheme(localStorage.getItem('seat-theme') || 'light');
+    const showNotice = text => { notice.textContent = text; notice.style.display = 'block'; setTimeout(() => notice.style.display = 'none', 4000); };
+    function render() {
+      const r = Math.max(1, Math.min(10, +rows.value || 1)), c = Math.max(1, Math.min(8, +cols.value || 1)), capacity = r*c;
+      seats.style.gridTemplateColumns = `repeat(${c}, minmax(76px, 116px))`;
+      seats.innerHTML = '';
+      for (let i=0; i<capacity; i++) { const seat = document.createElement('div'); const person = arranged[i]; seat.className = `seat${person ? '' : ' empty'}`; seat.style.animationDelay = `${i*22}ms`; seat.innerHTML = `<span class="num">${i+1}</span>${person || '빈 자리'}`; seats.appendChild(seat); }
+    }
+    function arrange() {
+      const people = totalStudents(), capacity = (+rows.value || 1) * (+cols.value || 1);
+      if (!people) return showNotice('학생 수를 1명 이상 입력해 주세요.');
+      arranged = Array.from({ length: people }, (_, i) => i + 1).sort(() => Math.random() - .5);
+      if (people > capacity) showNotice(`학생 ${people-capacity}명은 자리가 부족해 표시되지 않았습니다.`);
+      render();
+    }
+    themeToggle.addEventListener('click', () => setTheme(document.body.classList.contains('dark') ? 'light' : 'dark'));
+    studentCount.addEventListener('input', () => count.textContent = `${totalStudents()}명`);
+    document.querySelector('#shuffle').addEventListener('click', arrange);
+    document.querySelector('#reshuffle').addEventListener('click', () => arranged.length ? arrange() : showNotice('먼저 학생 수를 입력해 주세요.'));
+    document.querySelector('#copy').addEventListener('click', async () => { if (!arranged.length) return showNotice('복사할 자리 배치가 없습니다.'); const c = +cols.value || 1; const text = arranged.map((n,i) => `${Math.floor(i/c)+1}행 ${i%c+1}열: ${n}번`).join('\n'); try { await navigator.clipboard.writeText(text); showNotice('자리 배치 결과를 복사했습니다!'); } catch { showNotice('복사할 수 없습니다. 브라우저 권한을 확인해 주세요.'); } });
+  </script>
 </body>
 </html>
